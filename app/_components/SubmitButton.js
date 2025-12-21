@@ -2,7 +2,7 @@
 
 import { useFormStatus } from "react-dom";
 
-function SubmitButton({ children, pendingText }) {
+function SubmitButton({ children, pendingText = 'Please wait...' }) {
     const { pending } = useFormStatus();
 
     return (

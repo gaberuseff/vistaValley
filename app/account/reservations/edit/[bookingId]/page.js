@@ -13,20 +13,21 @@ export default async function Page({ params }) {
 
     return (
         <div>
-            <h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">
                 Edit Reservation #{bookingId}
             </h2>
 
-            <form action={updateBooking} className="bg-gray-900 py-8 
-                md:px-12 sm:px-6 px-2 text-lg flex gap-6 flex-col">
+            <form action={updateBooking} className="bg-[#d4cdc7] rounded-2xl py-8 
+                md:px-12 sm:px-6 px-4 text-lg flex gap-6 flex-col">
                 <input type="hidden" name="bookingId" value={bookingId} />
 
                 <div className="flex flex-col gap-2">
-                    <label htmlFor="numGuests" className="sm:text-lg text-base">How many guests?</label>
+                    <label htmlFor="numGuests" className="sm:text-lg text-base font-medium text-gray-800">How many guests?</label>
                     <select
                         name="numGuests"
                         id="numGuests"
-                        className="px-5 py-3 bg-gray-700 text-gray-200 w-full shadow-sm rounded-sm"
+                        defaultValue={numGuests}
+                        className="px-5 py-3 bg-white text-gray-800 w-full rounded-lg border border-gray-300 focus:border-gray-500 focus:outline-none"
                         required
                     >
                         <option value="" key="">
@@ -41,13 +42,13 @@ export default async function Page({ params }) {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                    <label htmlFor="observations" className="sm:text-lg text-base">
+                    <label htmlFor="observations" className="sm:text-lg text-base font-medium text-gray-800">
                         Anything we should know about your stay?
                     </label>
                     <textarea
                         name="observations"
                         defaultValue={observations}
-                        className="px-5 py-3 bg-gray-700 text-gray-200 w-full shadow-sm rounded-sm"
+                        className="px-5 py-3 bg-white text-gray-800 w-full rounded-lg border border-gray-300 focus:border-gray-500 focus:outline-none min-h-[120px]"
                     />
                 </div>
 

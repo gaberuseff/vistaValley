@@ -13,7 +13,7 @@ const nextConfig = {
                 protocol: 'https',
                 hostname: 'lh3.googleusercontent.com',
                 port: '',
-                pathname: '/a/ACg8ocJSwRWhpT5jFZXF03AdUY_QUmumUm9pAlpKYbCXr4elh0SResM=s96-c/**',
+                pathname: '/**',
                 search: '',
             },
         ],

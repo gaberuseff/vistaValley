@@ -1,5 +1,6 @@
 'use client'
 
+import { formatCurrency } from "@/app/_utils/helpers";
 import { differenceInDays, isPast, isSameDay, isWithinInterval } from "date-fns";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
@@ -31,7 +32,7 @@ function DateSelector({ settings, bookedDates, cabin }) {
     return (
         <div className="flex flex-col justify-between">
             <DayPicker
-                className="pt-12 place-self-center text-xs sm:text-sm text-gray-100"
+                className="pt-12 place-self-center text-xs sm:text-sm"
                 mode="range"
                 onSelect={(range) => setRange(range)}
                 selected={displayRange}
@@ -45,29 +46,29 @@ function DateSelector({ settings, bookedDates, cabin }) {
                 disabled={(currentDate) => isPast(currentDate) || bookedDates.some(date => isSameDay(date, currentDate))}
             />
 
-            <div className="flex items-center justify-between px-6 bg-gray-800 text-gray-200 h-[72px]">
-                <div className="flex items-baseline sm:gap-6 gap-2">
+            <div className="flex flex-col sm:flex-row items-center justify-between px-4 sm:px-6 py-4 sm:py-0 bg-[#bfb7b0] text-gray-800 sm:h-[72px] gap-3 sm:gap-0 rounded-xl">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 md:gap-6 w-full sm:w-auto">
                     <p className="flex gap-2 items-baseline">
                         {discount > 0 ? (
                             <>
-                                <span className="sm:text-2xl text-lg">${regularPrice - discount}</span>
-                                <span className="line-through font-semibold text-gray-600">
-                                    ${regularPrice}
+                                <span className="text-xl sm:text-2xl font-bold">${regularPrice - discount}</span>
+                                <span className="line-through font-semibold text-gray-600 text-sm sm:text-base">
+                                    {formatCurrency(regularPrice)}
                                 </span>
                             </>
                         ) : (
-                            <span className="sm:text-2xl text-lg">${regularPrice}</span>
+                            <span className="text-xl sm:text-2xl font-bold">${regularPrice}</span>
                         )}
-                        <span className="">/night</span>
+                        <span className="text-sm sm:text-base">/night</span>
                     </p>
                     {numNights ? (
                         <>
-                            <p className="bg-gray-700 px-3 py-2 sm:text-2xl text-base">
+                            <p className="bg-gray-700 text-white px-3 py-2 text-lg sm:text-2xl rounded">
                                 <span>&times;</span> <span>{numNights}</span>
                             </p>
-                            <p>
-                                <span className="sm:text-lg text-base font-bold uppercase">Total</span>{" "}
-                                <span className="sm:text-2xl text-lg font-semibold">${cabinPrice}</span>
+                            <p className="flex items-baseline gap-2">
+                                <span className="text-sm sm:text-lg font-bold uppercase">Total</span>
+                                <span className="text-xl sm:text-2xl font-semibold">${cabinPrice}</span>
                             </p>
                         </>
                     ) : null}
@@ -75,7 +76,7 @@ function DateSelector({ settings, bookedDates, cabin }) {
 
                 {range.from || range.to ? (
                     <button
-                        className="border border-gray-700 py-2 px-4 text-sm font-semibold"
+                        className="border-2 border-gray-700 hover:bg-gray-700 hover:text-white transition-colors py-2 px-4 sm:px-6 text-sm font-semibold rounded w-full sm:w-auto"
                         onClick={() => resetRange()}
                     >
                         Clear

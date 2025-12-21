@@ -12,7 +12,7 @@ function TextExpander({ children }) {
         <span>
             {displayText}{' '}
             <button
-                className='dark:text-gray-300 text-gray-700 border-b 
+                className='text-gray-700 border-b 
                 border-gray-400 leading-3 cursor-pointer pb-1'
                 onClick={() => setIsExpanded(!isExpanded)}
             >

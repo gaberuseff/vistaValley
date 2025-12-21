@@ -1,14 +1,15 @@
 import '@/app/_styles/globals.css';
 import "react-day-picker/style.css";
-import { Josefin_Sans } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import Header from "@/app/_components/Header/Header";
 import Footer from '@/app/_components/Footer';
 import { ReservationProvider } from './_context/ReservationContext';
 import { Analytics } from '@vercel/analytics/next';
+import { auth } from "@/app/_lib/auth";
 
-const josefin = Josefin_Sans({
+const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['300', '400', '600', '700'],
+  weight: ['300', '400', '500', '600', '700', '800'],
   display: 'swap',
 });
 
@@ -69,14 +70,16 @@ export const metadata = {
   category: 'hotel',
 }
 
-function RootLayout({ children }) {
+async function RootLayout({ children }) {
+  const session = await auth();
+
   return (
-    <html lang="en" className={josefin.className}>
-      <body className={`dark:bg-gray-900 dark:text-gray-100 bg-gray-100 text-gray-800 min-h-screen flex flex-col`}>
-        <Header />
+    <html lang="en" className={poppins.className}>
+      <body className={`bg-[var(--color-primary)] text-gray-800 min-h-screen flex flex-col`}>
+        <Header session={session} />
 
         <main className='flex-1 sm:px-8 px-4 sm:py-12 py-6'>
-          <div className='max-w-5xl mx-auto'>
+          <div className='max-w-7xl mx-auto'>
             <ReservationProvider>
               {children}
               <Analytics />

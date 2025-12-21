@@ -23,14 +23,14 @@ function Filter() {
     ];
 
     return (
-        <div className="border dark:border-gray-800 border-gray-300 flex p-1 gap-1">
+        <div className="border border-gray-400 flex">
             {filters.map(filter =>
                 <button
                     key={filter.value}
                     onClick={() => handleFilter(filter.value)}
                     className={`px-5 py-2 text-sm font-medium hover:bg-gray-700 
                         hover:text-gray-50 transition-all duration-300 cursor-pointer
-                    ${filter.value === activeFilter ? 'dark:bg-gray-800 dark:text-gray-50 bg-gray-300 text-gray-50' : ''}`}
+                    ${filter.value === activeFilter ? 'bg-gray-700 text-gray-50' : ''}`}
                 >
                     {filter.label}
                 </button>)}

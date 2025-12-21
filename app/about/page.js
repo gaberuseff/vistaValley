@@ -75,7 +75,7 @@ async function AboutPage() {
 
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
 
-                    <h1 className='bottom-3 left-3 absolute'>Our Story</h1>
+                    <h1 className='bottom-3 left-3 absolute text-4xl font-bold text-white'>Our Story</h1>
                 </div>
 
                 <article className='flex flex-col gap-3'>

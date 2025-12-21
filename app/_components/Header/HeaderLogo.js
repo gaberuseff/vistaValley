@@ -5,8 +5,9 @@ import Link from "@/app/_components/Link"
 function HeaderLogo() {
     return (
         <>
-            <Link href="/" className="text-2xl font-bold w-8 h-8 relative">
-                <Image src="/logo.svg" fill alt="Vista Valley" />
+            <Link href="/" className="flex items-center">
+                <Image src="/logo.svg" width={32} height={32} alt="Vista Valley Logo" />
+                <span className="ml-3 text-xl font-bold text-gray-800">Vista Valley</span>
             </Link>
         </>
     )

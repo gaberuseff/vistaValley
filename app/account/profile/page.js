@@ -15,11 +15,11 @@ export default async function Page() {
 
     return (
         <div>
-            <h2 className="font-semibold text-2xl text-accent-400 mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
                 Update your profile
             </h2>
 
-            <p className="p-small">
+            <p className="text-sm md:text-base text-gray-700 mb-6">
                 Providing the following information will make your check-in process
                 faster and smoother. See you soon!
             </p>
@@ -28,8 +28,8 @@ export default async function Page() {
                 <SelectCountry
                     name="nationality"
                     id="nationality"
-                    className="px-5 py-3 bg-gray-200 dark:bg-gray-700 
-                        dark:text-gray-100 w-full shadow-sm rounded-sm"
+                    className="px-5 py-3 bg-white text-gray-800 
+                        w-full rounded-lg border border-gray-300 focus:border-gray-500 focus:outline-none"
                     defaultCountry={guest.nationality}
                 />
             </UpdateProfileForm>

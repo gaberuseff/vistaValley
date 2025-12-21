@@ -9,8 +9,6 @@ async function page() {
     const session = await auth();
     const firstName = session?.user?.name.split(' ')[0];
 
-    console.log(session);
-
     return (
         <h1>
             Welcome, {firstName}

@@ -16,12 +16,12 @@ function AccountNavigation() {
 
     return (
         <div className="flex items-center gap-1 border-b 
-        dark:border-gray-800 border-gray-200 sm:pb-6 pb-6 sm:text-lg text-base">
+        border-gray-200 sm:pb-6 pb-6 sm:text-lg text-base">
             {links.map((link) => (
                 <Link key={link.name} href={link.href}
-                    className={`dark:hover:text-gray-500 
-                        hover:text-gray-700 sm:text-base text-sm px-3 py-1
-                        ${active(link.href) ? 'dark:bg-gray-800' : ''}`}> {link.name}</Link>
+                    className={`hover:text-gray-700 sm:text-base text-sm px-3 py-1
+                        ${active(link.href) ? 'bg-gray-700 text-white' : ''}`}>
+                    {link.name}</Link>
             ))
             }
 

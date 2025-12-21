@@ -28,7 +28,7 @@ export default function Navigation({ session }) {
             <ul className={`
                 md:flex md:items-center md:gap-10 md:text-lg 
                 ${open
-                    ? "fixed inset-0 z-50 flex flex-col justify-center items-center text-xl gap-8 dark:bg-gray-900 dark:text-gray-100 bg-gray-100 text-gray-800 p-8"
+                    ? "fixed inset-0 z-50 flex flex-col justify-center items-center text-xl gap-8 bg-gray-100 text-gray-800 p-8"
                     : "hidden"
                 } 
             `}>
@@ -41,8 +41,8 @@ export default function Navigation({ session }) {
                 {links.map((link) => (
                     <Link key={link.href} href={link.href}
                         onClick={() => setOpen(false)}
-                        className={`hover:text-gray-400 dark:hover:text-gray-600 transition-colors
-                            ${active(link.href) ? 'text-gray-400 dark:text-gray-600' : ''}`}>
+                        className={`hover:text-gray-400 transition-colors
+                            ${active(link.href) ? 'text-gray-400' : ''}`}>
                         {link.label}
                     </Link>
                 ))}

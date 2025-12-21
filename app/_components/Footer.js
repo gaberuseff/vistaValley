@@ -16,15 +16,14 @@ function Footer() {
     ];
 
     return (
-        <footer className="bg-gray-200 text-gray-700 dark:bg-gray-900
-        dark:text-gray-400 border-t border-gray-300 dark:border-gray-800">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <footer className="bg-[var(--color-background)] text-[var(--color-text)] border-t border-gray-300">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {/* Logo and description */}
                     <div className="mb-6 md:mb-0 col-span-1 md:col-span-2 lg:col-span-1">
                         <Link href="/" className="flex items-center mb-4">
                             <Image src="/logo.svg" width={32} height={32} alt="Vista Valley Logo" />
-                            <span className="ml-3 text-xl font-bold text-gray-800 dark:text-white">Vista Valley</span>
+                            <span className="ml-3 text-xl font-bold text-gray-800">Vista Valley</span>
                         </Link>
                         <p className="text-sm">
                             Experience luxury and comfort in the heart of the city. Your perfect getaway awaits.
@@ -33,7 +32,7 @@ function Footer() {
 
                     {/* Quick Links */}
                     <div>
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Quick Links</h3>
+                        <h3 className="text-lg font-semibold text-gray-800 mb-4">Quick Links</h3>
                         <ul className="space-y-2 text-sm">
                             {QuickLinks.map((link, index) => (
                                 <li key={index}>
@@ -47,17 +46,17 @@ function Footer() {
 
                     {/* Contact Info */}
                     <div>
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Contact Us</h3>
+                        <h3 className="text-lg font-semibold text-gray-800 mb-4">Contact Us</h3>
                         <ul className="space-y-2 text-sm">
                             <li>123 Luxury Lane, Marassi City</li>
                             <li>Phone: (123) 456-7890</li>
-                            <li>Email: contact@vistavalley.com</li>
+                            <li>Email: dev.gaber@gmail.com</li>
                         </ul>
                     </div>
 
                     {/* Social Media */}
                     <div>
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Follow Us</h3>
+                        <h3 className="text-lg font-semibold text-gray-800 mb-4">Follow Us</h3>
                         <div className="flex space-x-4">
                             {SocialLinks.map((link, index) => (
                                 <Link key={index} href={link.href} target="_blank"
@@ -69,10 +68,10 @@ function Footer() {
                     </div>
                 </div>
 
-                <div className="mt-8 pt-8 border-t border-gray-300 dark:border-gray-700 text-center text-sm">
-                    <p>&copy; {new Date().getFullYear()} Made by <a href="https://www.facebook.com/gaberuseff"
-                        className="text-gray-50 dark:text-gray-300 hover:text-gray-400 transition-colors"
-                        target="_blank" rel="noopener noreferrer">Gaber Usef</a> for learning purposes.</p>
+                <div className="mt-8 pt-8 border-t border-gray-300 text-center text-sm">
+                    <p>&copy; {new Date().getFullYear()} Made by <a href="https://www.gaberuseff.com"
+                        className="text-[var(--color-text)] hover:text-[var(--color-text)] transition-colors"
+                        target="_blank" rel="noopener noreferrer"><span className="font-semibold">Gaber Usef</span></a> for learning purposes.</p>
                 </div>
             </div>
         </footer>

@@ -11,17 +11,19 @@ async function Reservation({ cabin }) {
     ]);
 
     return (
-        <div className="flex flex-col justify-center gap-6">
-            <h2 id="reservation-heading" className="mb-4 text-center">
-                Reserve Cabin {cabin.name} today, Pay on arrival
-            </h2>
+        <div className="rounded-2xl p-6 md:p-8 lg:p-10">
+            <div className="flex flex-col justify-center gap-6">
+                <h2 id="reservation-heading" className="text-2xl sm:text-3xl md:text-4xl font-bold text-center">
+                    Reserve Cabin {cabin.name} today, Pay on arrival
+                </h2>
 
 
-            <DateSelector settings={settings}
-                bookedDates={bookedDates} cabin={cabin} />
+                <DateSelector settings={settings}
+                    bookedDates={bookedDates} cabin={cabin} />
 
-            {session?.user ? <ReservationForm cabin={cabin} user={session.user}
-            /> : <LoginMessage />}
+                {session?.user ? <ReservationForm cabin={cabin} user={session.user}
+                /> : <LoginMessage />}
+            </div>
         </div>
     );
 }

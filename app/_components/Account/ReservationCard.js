@@ -22,34 +22,34 @@ function ReservationCard({ booking, onDelete }) {
     } = booking;
 
     return (
-        <div className="flex flex-col md:flex-row border border-gray-800 rounded-md overflow-hidden">
-            <div className="relative h-48 md:h-32 w-full md:w-48">
+        <div className="flex flex-col md:flex-row bg-[#d4cdc7] rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-sm">
+            <div className="relative h-48 md:h-auto md:w-48 flex-shrink-0">
                 <Image
                     src={image}
                     alt={`Cabin ${name}`}
                     fill
-                    className="object-cover border-r border-gray-800"
+                    className="object-cover"
                 />
             </div>
 
-            <div className="flex-grow px-4 py-3 flex flex-col gap-4 sm:flex-row sm:justify-between">
+            <div className="flex-grow px-4 sm:px-6 py-4 sm:py-5 flex flex-col gap-4 sm:flex-row sm:justify-between">
                 <div className="flex-1">
-                    <div className="flex items-center justify-between mb-2">
-                        <h3 className="text-lg font-semibold text-gray-200">
+                    <div className="flex items-center justify-between mb-3">
+                        <h3 className="text-base sm:text-lg font-bold text-gray-900">
                             {numNights} nights in Cabin {name}
                         </h3>
                         {isPast(new Date(startDate)) ? (
-                            <span className="bg-yellow-800 text-yellow-200 px-2 py-1 uppercase text-xs font-bold rounded-sm">
+                            <span className="bg-yellow-100 text-yellow-800 px-3 py-1 uppercase text-xs font-bold rounded-full">
                                 past
                             </span>
                         ) : (
-                            <span className="bg-green-800 text-green-200 px-2 py-1 uppercase text-xs font-bold rounded-sm">
+                            <span className="bg-green-100 text-green-800 px-3 py-1 uppercase text-xs font-bold rounded-full">
                                 upcoming
                             </span>
                         )}
                     </div>
 
-                    <p className="text-sm text-gray-400 mb-2">
+                    <p className="text-xs sm:text-sm text-gray-700 mb-3">
                         {format(new Date(startDate), "EEE, MMM dd yyyy")} (
                         {isToday(new Date(startDate))
                             ? "Today"
@@ -58,17 +58,17 @@ function ReservationCard({ booking, onDelete }) {
                     </p>
 
                     <div className="flex items-baseline space-x-4">
-                        <p className="text-lg font-semibold text-gray-300">
+                        <p className="text-lg sm:text-xl font-bold text-gray-900">
                             {formatCurrency(totalPrice)}
                         </p>
                         <span className="text-gray-500">&bull;</span>
-                        <p className="text-sm text-gray-300">
+                        <p className="text-sm sm:text-base text-gray-700 font-medium">
                             {numGuests} guest{numGuests > 1 && "s"}
                         </p>
                     </div>
                 </div>
 
-                {isPast && <div className="flex justify-end gap-2 sm:flex-col sm:justify-start">
+                {!isPast(new Date(startDate)) && <div className="flex justify-end gap-2 sm:flex-col sm:justify-start">
                     <Link
                         href={`/account/reservations/edit/${id}`}
                         className="btn-third"

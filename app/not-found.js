@@ -1,4 +1,4 @@
-import Link from "@/app/_components/Link";
+import Link from "next/link";
 
 function NotFound() {
     return (

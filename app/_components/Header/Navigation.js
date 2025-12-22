@@ -1,6 +1,6 @@
 'use client';
 
-import Link from "@/app/_components/Link";
+import Link from "next/link";
 import { Text, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";

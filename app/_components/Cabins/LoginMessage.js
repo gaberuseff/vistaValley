@@ -1,4 +1,4 @@
-import Link from "../Link";
+import Link from "next/link";
 
 function LoginMessage() {
     return (

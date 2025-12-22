@@ -1,6 +1,6 @@
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import Image from 'next/image';
-import Link from './Link';
+import Link from 'next/link';
 
 function Footer() {
     const SocialLinks = [

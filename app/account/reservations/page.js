@@ -1,6 +1,6 @@
 // import ReservationCard from "./ReservationCard";
 import ReservationList from "@/app/_components/Account/ReservationList";
-import Link from "@/app/_components/Link";
+import Link from "next/link";
 import { auth } from "@/app/_lib/auth";
 import { getGuestBookings } from "@/app/_lib/data-services";
 

@@ -1,9 +1,7 @@
-import Image from "next/image"
-import Link from "../Link"
-import { UsersRound } from "lucide-react";
 import { formatCurrency } from "@/app/_utils/helpers";
-
-
+import { UsersRound } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 function CabinCard({ cabin }) {
     const { id, name, image, maxCapacity, regularPrice, discount } = cabin;

@@ -1,7 +1,7 @@
 import { formatCurrency } from "@/app/_utils/helpers";
 import { format, formatDistance, isPast, isToday, parseISO } from "date-fns";
 import Image from "next/image";
-import Link from "../Link";
+import Link from "next/link";
 import DeleteReservation from "./DeleteReservation";
 
 const formatDistanceFromNow = (dateStr) =>

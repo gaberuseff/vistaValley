@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from "next/navigation";
-import Link from "../Link"
+import Link from "next/link"
 import SignOutButton from "./SignOutButton"
 
 function AccountNavigation() {
